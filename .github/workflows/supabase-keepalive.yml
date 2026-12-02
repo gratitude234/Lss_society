@@ -1,0 +1,13 @@
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: "0 9 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS "https://cdpemaiaeskcievudfdl.supabase.co/rest/v1/past_questions?select=id&limit=1" \
+            -H "apikey: sb_publishable_03rJ7peUsJ-4UzKVrYL_QA_D5sA6qlv" \
+            -H "Authorization: Bearer sb_publishable_03rJ7peUsJ-4UzKVrYL_QA_D5sA6qlv"
